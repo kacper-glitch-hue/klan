@@ -1,0 +1,127 @@
+# ===== MolwKlany - konfiguracja =====
+# Kolory: &a, &l itd. oraz hex w formacie &#rrggbb
+
+clans:
+  max-members: 10
+  min-tag-length: 2
+  max-tag-length: 5
+  invite-expire-seconds: 60
+
+ranking:
+  start-points: 1000
+  # punkty = base-points * (ranking ofiary / ranking zabójcy), ograniczone do min/max
+  base-points: 10
+  min-points: 1
+  max-points: 30
+  # ile punktów traci ofiara względem tego, co dostaje zabójca (1.0 = tyle samo)
+  loss-ratio: 1.0
+  # ta sama ofiara przez X sekund nie daje punktów (anty-farm)
+  anti-farm-seconds: 300
+
+kill-title:
+  # każda litera pojawia się co letter-delay-ticks (10 ticków = 0,5 s)
+  letter-delay-ticks: 10
+  letters:
+    - "&#7a0000&lᴢ"
+    - "&#840000&lᴀ"
+    - "&#8e0000&lʙ"
+    - "&#980000&lᴏ"
+    - "&#a20000&lᴊ"
+    - "&#ac0000&lꜱ"
+    - "&#b60000&lᴛ"
+    - "&#c00000&lᴡ"
+    - "&#ca0000&lᴏ"
+  # {victim} {points} {ranking}
+  subtitle: "&f{victim} &a+{points} pkt &8| &eRanking: &f{ranking}"
+
+placeholders:
+  no-clan: "-"
+
+messages:
+  prefix: "&9&lKLANY &8» "
+  only-player: "{prefix}&cTa komenda jest tylko dla graczy."
+  no-permission: "{prefix}&cNie masz uprawnień."
+  reloaded: "{prefix}&aPrzeładowano config.yml."
+  not-in-clan: "{prefix}&cNie jesteś w żadnym klanie."
+  already-in-clan: "{prefix}&cJesteś już w klanie."
+  invalid-tag: "{prefix}&cTag musi mieć 2-5 znaków (litery i cyfry, bez polskich znaków)."
+  invalid-name: "{prefix}&cNazwa klanu: 3-20 znaków (litery, cyfry, spacja, _ i -)."
+  tag-taken: "{prefix}&cKlan o takim tagu już istnieje."
+  clan-full: "{prefix}&cKlan jest pełny (limit osób osiągnięty)."
+  clan-not-found: "{prefix}&cNie znaleziono takiego klanu."
+  player-offline: "{prefix}&cTen gracz jest offline."
+  player-not-found: "{prefix}&cNie znaleziono gracza w rankingu."
+  target-in-clan: "{prefix}&cTen gracz jest już w klanie."
+  no-permission-clan: "{prefix}&cNie masz uprawnień w klanie do tej akcji."
+  leader-only: "{prefix}&cTylko lider klanu może to zrobić."
+  member-not-found: "{prefix}&cNie ma takiego gracza w Twoim klanie."
+  cant-target-self: "{prefix}&cNie możesz zrobić tego na sobie."
+  usage-create: "{prefix}&7Użycie: &f/klan stworz <tag> <nazwa>"
+  usage-invite: "{prefix}&7Użycie: &f/klan zapros <gracz>"
+  usage-join: "{prefix}&7Użycie: &f/klan dolacz <tag>"
+  usage-kick: "{prefix}&7Użycie: &f/klan wyrzuc <gracz>"
+  usage-leader: "{prefix}&7Użycie: &f/klan lider <gracz>"
+  usage-deputy: "{prefix}&7Użycie: &f/klan zastepca <gracz>"
+  clan-created: "{prefix}&aStworzyłeś klan &9[{tag}] &f{name}&a!"
+  clan-created-broadcast: "{prefix}&f{player} &7stworzył klan &9[{tag}] &f{name}&7!"
+  invite-sent: "{prefix}&aWysłano zaproszenie do &f{player}&a."
+  invite-received: "{prefix}&f{player} &7zaprasza Cię do klanu &9[{tag}] &f{name}&7. &a&n[KLIKNIJ, ABY DOŁĄCZYĆ]"
+  no-invite: "{prefix}&cNie masz zaproszenia do tego klanu, a rekrutacja jest wyłączona."
+  joined: "{prefix}&aDołączyłeś do klanu &9[{tag}] &f{name}&a!"
+  member-joined: "{prefix}&f{player} &adołączył do klanu!"
+  left: "{prefix}&7Opuściłeś klan &9[{tag}]&7."
+  member-left: "{prefix}&f{player} &copuścił klan."
+  leader-cannot-leave: "{prefix}&cLider nie może opuścić klanu. Przekaż lidera (&f/klan lider&c) albo usuń klan (&f/klan usun&c)."
+  cant-kick-leader: "{prefix}&cNie możesz wyrzucić lidera."
+  cant-kick-deputy: "{prefix}&cTylko lider może wyrzucić zastępcę."
+  member-kicked: "{prefix}&f{player} &czostał wyrzucony z klanu przez &f{by}&c."
+  you-kicked: "{prefix}&cZostałeś wyrzucony z klanu &9[{tag}]&c."
+  leader-changed: "{prefix}&f{player} &ajest teraz liderem klanu!"
+  deputy-added: "{prefix}&f{player} &ajest teraz zastępcą lidera."
+  deputy-removed: "{prefix}&f{player} &7nie jest już zastępcą."
+  pvp-on: "{prefix}&f{player} &awłączył PvP w klanie."
+  pvp-off: "{prefix}&f{player} &cwyłączył PvP w klanie."
+  friendly-fire: "&cNie możesz bić członków swojego klanu! &7(/klan pvp)"
+  recruit-on: "{prefix}&f{player} &awłączył rekrutację. Klan pojawia się w &f/klan rekrutacja&a!"
+  recruit-off: "{prefix}&f{player} &cwyłączył rekrutację."
+  recruit-closed: "{prefix}&cTen klan już nie prowadzi rekrutacji."
+  disband-confirm: "{prefix}&cAby usunąć klan wpisz: &f/klan usun potwierdz"
+  clan-disbanded-members: "{prefix}&cKlan &9[{tag}] &czostał usunięty przez lidera."
+  clan-disbanded: "{prefix}&7Klan &9[{tag}] &f{name} &7został rozwiązany."
+  top-header: "{prefix}&9&lTOP 10 KLANÓW &7(średni ranking)"
+  top-line: "&8#{pos} &9[{tag}] &f{name} &8- &e{ranking} &7pkt &8(&f{count} &7os.&8)"
+  top-empty: "{prefix}&7Nie ma jeszcze żadnych klanów."
+  you-died-points: "{prefix}&cZabił Cię &f{killer}&c. &7Straciłeś &c-{points} pkt &8| &7Ranking: &e{ranking}"
+  ranking-self: "{prefix}&7Twój ranking: &e{points} &8(#{pos}) &8| &7Zabójstwa: &a{kills} &8| &7Śmierci: &c{deaths}"
+  ranking-other: "{prefix}&7Ranking &f{player}&7: &e{points} &8(#{pos}) &8| &7Zabójstwa: &a{kills} &8| &7Śmierci: &c{deaths}"
+  ranking-top-header: "{prefix}&9&lTOP 10 GRACZY"
+  ranking-top-line: "&8#{pos} &f{name} &8- &e{points} &7pkt"
+  info:
+    - "&8&m                  &r &9&lKLAN &f{name} &8&m                  "
+    - "&7Tag: &9[{tag}]"
+    - "&7Lider: &f{leader}"
+    - "&7Zastępcy: {deputies}"
+    - "&7Członkowie: {members}"
+    - "&7Osoby: &f{count}&7/&f{max}"
+    - "&7Ranking klanu: &e{ranking}"
+    - "&7PvP w klanie: {pvp}"
+    - "&7Rekrutacja: {recruiting}"
+  help:
+    - "&8&m                  &r &9&lKLANY &8&m                  "
+    - "&9/klan stworz <tag> <nazwa> &8- &7stwórz klan"
+    - "&9/klan info [tag] &8- &7informacje o klanie"
+    - "&9/klan zapros <gracz> &8- &7zaproś gracza"
+    - "&9/klan dolacz <tag> &8- &7dołącz (zaproszenie lub rekrutacja)"
+    - "&9/klan opusc &8- &7opuść klan"
+    - "&9/klan wyrzuc <gracz> &8- &7wyrzuć gracza"
+    - "&9/klan lider <gracz> &8- &7przekaż lidera"
+    - "&9/klan zastepca <gracz> &8- &7nadaj/zabierz zastępcę"
+    - "&9/klan pvp &8- &7włącz/wyłącz PvP w klanie"
+    - "&9/klan panel &8- &7panel uprawnień (lider)"
+    - "&9/klan rekrutacja &8- &7lista klanów z rekrutacją"
+    - "&9/klan rekrutacja rekrutuj &8- &7włącz/wyłącz rekrutację"
+    - "&9/klan usun &8- &7usuń klan (lider)"
+    - "&9/klan top &8- &7ranking klanów"
+    - "&9/ranking [gracz|top] &8- &7ranking PvP"
+  help-admin:
+    - "&c/klan reload &8- &7przeładuj config.yml"

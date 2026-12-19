@@ -1,0 +1,18 @@
+name: MolwKlany
+version: 1.0.0
+main: pl.molw.klany.MolwKlany
+api-version: '1.20'
+author: MOLW
+description: Klany, ranking PvP i title po zabojstwie
+softdepend: [PlaceholderAPI]
+commands:
+  klan:
+    description: Komendy klanow
+    aliases: [klany, clan]
+  ranking:
+    description: Ranking PvP
+    aliases: [rank]
+permissions:
+  molwklany.admin:
+    description: Administracja pluginem (reload)
+    default: op
